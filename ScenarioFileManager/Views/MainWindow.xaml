@@ -5,10 +5,29 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewModels="clr-namespace:ScenarioFileManager.ViewModels"
+    xmlns:views="clr-namespace:ScenarioFileManager.Views"
     Title="{Binding Title}"
     Width="1024"
     Height="480"
     d:DataContext="{d:DesignInstance viewModels:MainWindowViewModel}"
     mc:Ignorable="d">
-    <Grid />
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type viewModels:HomeTabViewModel}">
+            <views:NavigationView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModels:FolderTabViewModel}">
+            <views:FolderTab />
+        </DataTemplate>
+    </Window.Resources>
+
+    <TabControl ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}">
+        <TabControl.ItemTemplate>
+            <DataTemplate DataType="{x:Type viewModels:ITabItemViewModel}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding Header}" />
+                </StackPanel>
+            </DataTemplate>
+        </TabControl.ItemTemplate>
+    </TabControl>
 </Window>

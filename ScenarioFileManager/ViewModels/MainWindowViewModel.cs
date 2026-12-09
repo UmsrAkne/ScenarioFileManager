@@ -1,4 +1,6 @@
-﻿using ScenarioFileManager.Utils;
+﻿using System.Collections.ObjectModel;
+using System.Diagnostics;
+using ScenarioFileManager.Utils;
 
 namespace ScenarioFileManager.ViewModels
 {
@@ -6,12 +8,68 @@ namespace ScenarioFileManager.ViewModels
     public class MainWindowViewModel : BindableBase
     {
         private string title = "ScenarioFileManager";
+        private ITabItemViewModel selectedTab;
+        private DelegateCommand<FolderTabViewModel?>? openFolderCommand;
 
         public MainWindowViewModel()
         {
             AppLogger.Info("MainWindowViewModel created");
+            Tabs.Add(new HomeTabViewModel
+                {
+                    FolderTabViewModels = new ObservableCollection<FolderTabViewModel>
+                    {
+                        new (string.Empty),
+                        new (string.Empty),
+                    },
+                });
+
+            SelectedTab = Tabs.First();
+            SetDebugData();
         }
 
         public string Title { get => title; set => SetProperty(ref title, value); }
+
+        public ObservableCollection<ITabItemViewModel> Tabs { get; } = new ();
+
+        public ITabItemViewModel SelectedTab
+        {
+            get => selectedTab;
+            set => SetProperty(ref selectedTab, value);
+        }
+
+        public DelegateCommand<FolderTabViewModel?> OpenFolderCommand =>
+            openFolderCommand ??= new (item =>
+            {
+                if (item == null)
+                {
+                    AppLogger.Warn("FolderItem is null");
+                    return;
+                }
+
+                OpenFolderTab(item.FullPath);
+            });
+
+        private void OpenFolderTab(string folderFullPath)
+        {
+            // 既に開いているタブがあればそれをアクティブにする（重複オープンを防ぐ場合）
+            foreach (var tab in Tabs)
+            {
+                if (tab is FolderTabViewModel folderTab && folderTab.FullPath == folderFullPath)
+                {
+                    SelectedTab = folderTab;
+                    return;
+                }
+            }
+
+            // 新規タブを作成して追加し、選択状態（フォーカス）にする
+            var newTab = new FolderTabViewModel(folderFullPath);
+            Tabs.Add(newTab);
+            SelectedTab = newTab;
+        }
+
+        [Conditional("DEBUG")]
+        private void SetDebugData()
+        {
+        }
     }
 }
