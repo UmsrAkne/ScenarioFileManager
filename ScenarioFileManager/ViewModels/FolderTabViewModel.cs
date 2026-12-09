@@ -16,9 +16,9 @@ namespace ScenarioFileManager.ViewModels
                 AppLogger.Info("FolderTabViewModel created with empty directory path");
                 Files =
                 [
-                    new FileInfo("testFile1"),
-                    new FileInfo("testFile2"),
-                    new FileInfo("testFile3"),
+                    new ("testFile1"),
+                    new ("testFile2"),
+                    new ("testFile3"),
                 ];
 
                 Header = "Folder tab";
@@ -29,7 +29,8 @@ namespace ScenarioFileManager.ViewModels
             var dirInfo = new DirectoryInfo(directoryPath);
             FullPath = dirInfo.FullName;
             Header = dirInfo.Name;
-            Files = new ObservableCollection<FileInfo>(dirInfo.GetFiles());
+            Files = new ObservableCollection<FileListViewModel>(
+                dirInfo.GetFiles().Select(f => new FileListViewModel(f.FullName)));
         }
 
         public string FullPath { get => fullPath; set => SetProperty(ref fullPath, value); }
@@ -38,6 +39,6 @@ namespace ScenarioFileManager.ViewModels
 
         public bool CanClose { get; } = true;
 
-        public ObservableCollection<FileInfo> Files { get; set; }
+        public ObservableCollection<FileListViewModel> Files { get; set; }
     }
 }

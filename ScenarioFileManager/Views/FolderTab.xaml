@@ -5,8 +5,26 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:ScenarioFileManager.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:ScenarioFileManager.ViewModels"
+    d:DataContext="{d:DesignInstance viewModels:FolderTabViewModel}"
     d:DesignHeight="300"
     d:DesignWidth="300"
     mc:Ignorable="d">
-    <Grid Background="CornflowerBlue" />
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ListBox Grid.Row="1" ItemsSource="{Binding Files}">
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="{x:Type viewModels:FileListViewModel}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding FileInfo.Name}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
 </UserControl>
