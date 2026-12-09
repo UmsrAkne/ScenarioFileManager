@@ -1,4 +1,5 @@
-﻿using ScenarioFileManager.Utils;
+﻿using System.Collections.ObjectModel;
+using ScenarioFileManager.Utils;
 
 namespace ScenarioFileManager.ViewModels
 {
@@ -13,5 +14,7 @@ namespace ScenarioFileManager.ViewModels
         }
 
         public string Title { get => title; set => SetProperty(ref title, value); }
+
+        public ObservableCollection<FolderTabViewModel> Folders { get; set; } = new ();
     }
 }
