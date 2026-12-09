@@ -8,24 +8,37 @@ namespace ScenarioFileManager.ViewModels
     public class MainWindowViewModel : BindableBase
     {
         private string title = "ScenarioFileManager";
+        private ITabItemViewModel selectedTab;
 
         public MainWindowViewModel()
         {
             AppLogger.Info("MainWindowViewModel created");
+            Tabs.Add(new HomeTabViewModel
+                {
+                    FolderTabViewModels = new ObservableCollection<FolderTabViewModel>
+                    {
+                        new (string.Empty),
+                        new (string.Empty),
+                    },
+                });
+
+            SelectedTab = Tabs.First();
             SetDebugData();
         }
 
         public string Title { get => title; set => SetProperty(ref title, value); }
 
-        public ObservableCollection<FolderTabViewModel> Folders { get; set; } = new ();
+        public ObservableCollection<ITabItemViewModel> Tabs { get; } = new ();
 
-        public ObservableCollection<FolderTabViewModel> FolderTabs { get; } = new ();
+        public ITabItemViewModel SelectedTab
+        {
+            get => selectedTab;
+            set => SetProperty(ref selectedTab, value);
+        }
 
         [Conditional("DEBUG")]
         private void SetDebugData()
         {
-            FolderTabs.Add(new FolderTabViewModel(string.Empty));
-            FolderTabs.Add(new FolderTabViewModel(string.Empty));
         }
     }
 }

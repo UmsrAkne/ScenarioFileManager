@@ -4,7 +4,7 @@ using ScenarioFileManager.Utils;
 
 namespace ScenarioFileManager.ViewModels
 {
-    public class FolderTabViewModel : BindableBase
+    public class FolderTabViewModel : BindableBase, ITabItemViewModel
     {
         private string fullPath = string.Empty;
         private string header = string.Empty;
@@ -21,6 +21,8 @@ namespace ScenarioFileManager.ViewModels
                     new FileInfo("testFile3"),
                 ];
 
+                Header = "Folder tab";
+
                 return;
             }
 
@@ -33,6 +35,8 @@ namespace ScenarioFileManager.ViewModels
         public string FullPath { get => fullPath; set => SetProperty(ref fullPath, value); }
 
         public string Header { get => header; set => SetProperty(ref header, value); }
+
+        public bool CanClose { get; } = true;
 
         public ObservableCollection<FileInfo> Files { get; set; }
     }

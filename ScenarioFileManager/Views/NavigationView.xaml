@@ -4,6 +4,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:ScenarioFileManager.ViewModels"
+    d:DataContext="{d:DesignInstance viewModels:HomeTabViewModel}"
     d:DesignHeight="300"
     d:DesignWidth="300"
     mc:Ignorable="d">
@@ -15,7 +17,18 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <ListBox Grid.Row="1" />
+        <ListBox
+            Grid.Row="1"
+            Background="Aquamarine"
+            ItemsSource="{Binding FolderTabViewModels}">
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="{x:Type viewModels:FolderTabViewModel}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Header}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
 
     </Grid>
 
