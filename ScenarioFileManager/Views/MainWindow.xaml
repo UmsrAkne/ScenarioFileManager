@@ -13,7 +13,7 @@
     mc:Ignorable="d">
 
     <Window.Resources>
-        <DataTemplate DataType="{x:Type viewModels:HomeTabViewModel}">
+        <DataTemplate DataType="{x:Type viewModels:NavigationViewModel}">
             <views:NavigationView />
         </DataTemplate>
         <DataTemplate DataType="{x:Type viewModels:FolderTabViewModel}">

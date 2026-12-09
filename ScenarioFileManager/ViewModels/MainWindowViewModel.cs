@@ -14,7 +14,7 @@ namespace ScenarioFileManager.ViewModels
         public MainWindowViewModel()
         {
             AppLogger.Info("MainWindowViewModel created");
-            Tabs.Add(new HomeTabViewModel
+            Tabs.Add(new NavigationViewModel
                 {
                     FolderTabViewModels = new ObservableCollection<FolderTabViewModel>
                     {
