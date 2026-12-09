@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     x:Class="ScenarioFileManager.Views.FolderTab"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -13,16 +13,36 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition />
+            <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <ListBox Grid.Row="1" ItemsSource="{Binding Files}">
+        <ListBox
+            Grid.Row="1"
+            ItemsSource="{Binding Files}"
+            HorizontalContentAlignment="Stretch">
             <ListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type viewModels:FileListViewModel}">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{Binding FileInfo.Name}" />
-                    </StackPanel>
+                    <Grid Background="Transparent">
+                        <Grid.InputBindings>
+                            <MouseBinding
+                                Gesture="LeftDoubleClick"
+                                Command="{Binding DataContext.PlayAudioCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                CommandParameter="{Binding}" />
+                        </Grid.InputBindings>
+                        <StackPanel Orientation="Horizontal" Margin="2">
+                            <Button
+                                Content="▶"
+                                Width="22"
+                                Height="22"
+                                Margin="0,0,8,0"
+                                Padding="0"
+                                Command="{Binding DataContext.PlayAudioCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                CommandParameter="{Binding}"
+                                ToolTip="Play Audio" />
+                            <TextBlock Text="{Binding FileInfo.Name}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>

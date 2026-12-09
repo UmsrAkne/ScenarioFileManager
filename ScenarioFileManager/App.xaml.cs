@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using Prism.DryIoc;
 using Prism.Ioc;
+using ScenarioFileManager.ViewModels;
 using ScenarioFileManager.Views;
 
 namespace ScenarioFileManager;
@@ -12,6 +13,7 @@ public partial class App
 {
     protected override void RegisterTypes(IContainerRegistry containerRegistry)
     {
+        containerRegistry.RegisterSingleton<AudioPlayerViewModel>();
     }
 
     protected override Window CreateShell()

@@ -1,11 +1,17 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 
 namespace ScenarioFileManager.ViewModels
 {
     public class NavigationViewModel : BindableBase, ITabItemViewModel
     {
+        private readonly AudioPlayerViewModel audioPlayerViewModel;
         private string folderPath = string.Empty;
         private DelegateCommand? addFolderCommand;
+
+        public NavigationViewModel(AudioPlayerViewModel audioPlayerViewModel)
+        {
+            this.audioPlayerViewModel = audioPlayerViewModel;
+        }
 
         public string Header { get; set; } = "Navigation Page";
 
@@ -18,7 +24,7 @@ namespace ScenarioFileManager.ViewModels
         public DelegateCommand AddFolderCommand =>
             addFolderCommand ??= new DelegateCommand(() =>
             {
-                FolderTabViewModels.Add(new FolderTabViewModel(FolderPath));
+                FolderTabViewModels.Add(new FolderTabViewModel(FolderPath, audioPlayerViewModel));
             });
     }
 }

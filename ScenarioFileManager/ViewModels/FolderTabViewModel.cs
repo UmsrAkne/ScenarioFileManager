@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.IO;
 using ScenarioFileManager.Utils;
 
@@ -6,11 +6,20 @@ namespace ScenarioFileManager.ViewModels
 {
     public class FolderTabViewModel : BindableBase, ITabItemViewModel
     {
+        private readonly AudioPlayerViewModel audioPlayerViewModel;
         private string fullPath = string.Empty;
         private string header = string.Empty;
+        private DelegateCommand<FileListViewModel?>? playAudioCommand;
 
-        public FolderTabViewModel(string directoryPath)
+        public FolderTabViewModel(AudioPlayerViewModel audioPlayerViewModel)
+            : this(string.Empty, audioPlayerViewModel)
         {
+        }
+
+        public FolderTabViewModel(string directoryPath, AudioPlayerViewModel audioPlayerViewModel)
+        {
+            this.audioPlayerViewModel = audioPlayerViewModel;
+
             if (string.IsNullOrWhiteSpace(directoryPath))
             {
                 AppLogger.Info("FolderTabViewModel created with empty directory path");
@@ -40,5 +49,22 @@ namespace ScenarioFileManager.ViewModels
         public bool CanClose { get; } = true;
 
         public ObservableCollection<FileListViewModel> Files { get; set; }
+
+        public DelegateCommand<FileListViewModel?> PlayAudioCommand =>
+            playAudioCommand ??= new DelegateCommand<FileListViewModel?>(ExecutePlayAudio);
+
+        private void ExecutePlayAudio(FileListViewModel? fileItem)
+        {
+            if (fileItem == null)
+            {
+                return;
+            }
+
+            var extension = Path.GetExtension(fileItem.FileInfo.FullName).ToLowerInvariant();
+            if (extension is ".wav" or ".mp3" or ".ogg")
+            {
+                audioPlayerViewModel.Play(fileItem.FileInfo.FullName);
+            }
+        }
     }
 }

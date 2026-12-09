@@ -1,4 +1,4 @@
-﻿<Window
+<Window
     x:Class="ScenarioFileManager.Views.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -21,13 +21,27 @@
         </DataTemplate>
     </Window.Resources>
 
-    <TabControl ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}">
-        <TabControl.ItemTemplate>
-            <DataTemplate DataType="{x:Type viewModels:ITabItemViewModel}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{Binding Header}" />
-                </StackPanel>
-            </DataTemplate>
-        </TabControl.ItemTemplate>
-    </TabControl>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TabControl
+            Grid.Row="0"
+            ItemsSource="{Binding Tabs}"
+            SelectedItem="{Binding SelectedTab}">
+            <TabControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type viewModels:ITabItemViewModel}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Header}" />
+                    </StackPanel>
+                </DataTemplate>
+            </TabControl.ItemTemplate>
+        </TabControl>
+
+        <views:AudioPlayerBar
+            Grid.Row="1"
+            DataContext="{Binding AudioPlayerViewModel}" />
+    </Grid>
 </Window>

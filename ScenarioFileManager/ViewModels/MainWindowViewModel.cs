@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using ScenarioFileManager.Utils;
 
@@ -11,31 +11,30 @@ namespace ScenarioFileManager.ViewModels
         private ITabItemViewModel selectedTab;
         private DelegateCommand<FolderTabViewModel?>? openFolderCommand;
 
-        public MainWindowViewModel()
+        public MainWindowViewModel(AudioPlayerViewModel audioPlayerViewModel)
         {
+            AudioPlayerViewModel = audioPlayerViewModel;
             AppLogger.Info("MainWindowViewModel created");
-            Tabs.Add(new NavigationViewModel
+            Tabs.Add(new NavigationViewModel(audioPlayerViewModel)
+            {
+                FolderTabViewModels = new ObservableCollection<FolderTabViewModel>
                 {
-                    FolderTabViewModels = new ObservableCollection<FolderTabViewModel>
-                    {
-                        new (string.Empty),
-                        new (string.Empty),
-                    },
-                });
+                    new (string.Empty, audioPlayerViewModel),
+                    new (string.Empty, audioPlayerViewModel),
+                },
+            });
 
-            SelectedTab = Tabs.First();
+            selectedTab = Tabs.First();
             SetDebugData();
         }
 
         public string Title { get => title; set => SetProperty(ref title, value); }
 
+        public AudioPlayerViewModel AudioPlayerViewModel { get; }
+
         public ObservableCollection<ITabItemViewModel> Tabs { get; } = new ();
 
-        public ITabItemViewModel SelectedTab
-        {
-            get => selectedTab;
-            set => SetProperty(ref selectedTab, value);
-        }
+        public ITabItemViewModel SelectedTab { get => selectedTab; set => SetProperty(ref selectedTab, value); }
 
         public DelegateCommand<FolderTabViewModel?> OpenFolderCommand =>
             openFolderCommand ??= new (item =>
@@ -62,7 +61,7 @@ namespace ScenarioFileManager.ViewModels
             }
 
             // 新規タブを作成して追加し、選択状態（フォーカス）にする
-            var newTab = new FolderTabViewModel(folderFullPath);
+            var newTab = new FolderTabViewModel(folderFullPath, AudioPlayerViewModel);
             Tabs.Add(newTab);
             SelectedTab = newTab;
         }
