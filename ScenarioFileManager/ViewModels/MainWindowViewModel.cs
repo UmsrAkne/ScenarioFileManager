@@ -9,6 +9,7 @@ namespace ScenarioFileManager.ViewModels
     {
         private string title = "ScenarioFileManager";
         private ITabItemViewModel selectedTab;
+        private DelegateCommand<FolderTabViewModel?>? openFolderCommand;
 
         public MainWindowViewModel()
         {
@@ -34,6 +35,36 @@ namespace ScenarioFileManager.ViewModels
         {
             get => selectedTab;
             set => SetProperty(ref selectedTab, value);
+        }
+
+        public DelegateCommand<FolderTabViewModel?> OpenFolderCommand =>
+            openFolderCommand ??= new (item =>
+            {
+                if (item == null)
+                {
+                    AppLogger.Warn("FolderItem is null");
+                    return;
+                }
+
+                OpenFolderTab(item.FullPath);
+            });
+
+        private void OpenFolderTab(string folderFullPath)
+        {
+            // 既に開いているタブがあればそれをアクティブにする（重複オープンを防ぐ場合）
+            foreach (var tab in Tabs)
+            {
+                if (tab is FolderTabViewModel folderTab && folderTab.FullPath == folderFullPath)
+                {
+                    SelectedTab = folderTab;
+                    return;
+                }
+            }
+
+            // 新規タブを作成して追加し、選択状態（フォーカス）にする
+            var newTab = new FolderTabViewModel(folderFullPath);
+            Tabs.Add(newTab);
+            SelectedTab = newTab;
         }
 
         [Conditional("DEBUG")]

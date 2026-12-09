@@ -2,7 +2,7 @@
 
 namespace ScenarioFileManager.ViewModels
 {
-    public class HomeTabViewModel : ITabItemViewModel
+    public class HomeTabViewModel : BindableBase, ITabItemViewModel
     {
         public string Header { get; set; } = "Navigation Page";
 
