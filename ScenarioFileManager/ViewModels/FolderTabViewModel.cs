@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.IO;
+using ScenarioFileManager.Services;
 using ScenarioFileManager.Utils;
 
 namespace ScenarioFileManager.ViewModels
@@ -7,18 +8,20 @@ namespace ScenarioFileManager.ViewModels
     public class FolderTabViewModel : BindableBase, ITabItemViewModel
     {
         private readonly AudioPlayerViewModel audioPlayerViewModel;
+        private readonly ITabService tabService;
         private string fullPath = string.Empty;
         private string header = string.Empty;
         private DelegateCommand<FileListViewModel?>? playAudioCommand;
 
-        public FolderTabViewModel(AudioPlayerViewModel audioPlayerViewModel)
-            : this(string.Empty, audioPlayerViewModel)
+        public FolderTabViewModel(AudioPlayerViewModel audioPlayerViewModel, ITabService tabService)
+            : this(string.Empty, audioPlayerViewModel, tabService)
         {
         }
 
-        public FolderTabViewModel(string directoryPath, AudioPlayerViewModel audioPlayerViewModel)
+        public FolderTabViewModel(string directoryPath, AudioPlayerViewModel audioPlayerViewModel, ITabService tabService)
         {
             this.audioPlayerViewModel = audioPlayerViewModel;
+            this.tabService = tabService;
 
             if (string.IsNullOrWhiteSpace(directoryPath))
             {
