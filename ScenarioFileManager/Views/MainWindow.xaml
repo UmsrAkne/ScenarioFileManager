@@ -29,8 +29,8 @@
 
         <TabControl
             Grid.Row="0"
-            ItemsSource="{Binding Tabs}"
-            SelectedItem="{Binding SelectedTab}">
+            ItemsSource="{Binding TabService.Tabs}"
+            SelectedItem="{Binding TabService.SelectedTab}">
             <TabControl.ItemTemplate>
                 <DataTemplate DataType="{x:Type viewModels:ITabItemViewModel}">
                     <StackPanel Orientation="Horizontal">
@@ -40,8 +40,6 @@
             </TabControl.ItemTemplate>
         </TabControl>
 
-        <views:AudioPlayerBar
-            Grid.Row="1"
-            DataContext="{Binding AudioPlayerViewModel}" />
+        <views:AudioPlayerBar Grid.Row="1" DataContext="{Binding AudioPlayerViewModel}" />
     </Grid>
 </Window>
