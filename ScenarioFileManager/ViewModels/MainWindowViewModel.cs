@@ -1,5 +1,6 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
+using ScenarioFileManager.Services;
 using ScenarioFileManager.Utils;
 
 namespace ScenarioFileManager.ViewModels
@@ -8,68 +9,45 @@ namespace ScenarioFileManager.ViewModels
     public class MainWindowViewModel : BindableBase
     {
         private string title = "ScenarioFileManager";
-        private ITabItemViewModel selectedTab;
-        private DelegateCommand<FolderTabViewModel?>? openFolderCommand;
 
-        public MainWindowViewModel()
+        public MainWindowViewModel(AudioPlayerViewModel audioPlayerViewModel, ITabService tabService)
         {
-            AppLogger.Info("MainWindowViewModel created");
-            Tabs.Add(new HomeTabViewModel
-                {
-                    FolderTabViewModels = new ObservableCollection<FolderTabViewModel>
-                    {
-                        new (string.Empty),
-                        new (string.Empty),
-                    },
-                });
+            AudioPlayerViewModel = audioPlayerViewModel;
+            TabService = tabService;
 
-            SelectedTab = Tabs.First();
+            AppLogger.Info("MainWindowViewModel created");
+            tabService.AddTab(new NavigationViewModel(audioPlayerViewModel, tabService)
+            {
+                FolderTabViewModels = new ObservableCollection<FolderTabViewModel>
+                {
+                    new (string.Empty, audioPlayerViewModel, tabService),
+                    new (string.Empty, audioPlayerViewModel, tabService),
+                },
+            });
+
+            tabService.SelectedTab = tabService.Tabs.FirstOrDefault();
             SetDebugData();
         }
 
         public string Title { get => title; set => SetProperty(ref title, value); }
 
-        public ObservableCollection<ITabItemViewModel> Tabs { get; } = new ();
+        public AudioPlayerViewModel AudioPlayerViewModel { get; }
 
-        public ITabItemViewModel SelectedTab
-        {
-            get => selectedTab;
-            set => SetProperty(ref selectedTab, value);
-        }
-
-        public DelegateCommand<FolderTabViewModel?> OpenFolderCommand =>
-            openFolderCommand ??= new (item =>
-            {
-                if (item == null)
-                {
-                    AppLogger.Warn("FolderItem is null");
-                    return;
-                }
-
-                OpenFolderTab(item.FullPath);
-            });
-
-        private void OpenFolderTab(string folderFullPath)
-        {
-            // 既に開いているタブがあればそれをアクティブにする（重複オープンを防ぐ場合）
-            foreach (var tab in Tabs)
-            {
-                if (tab is FolderTabViewModel folderTab && folderTab.FullPath == folderFullPath)
-                {
-                    SelectedTab = folderTab;
-                    return;
-                }
-            }
-
-            // 新規タブを作成して追加し、選択状態（フォーカス）にする
-            var newTab = new FolderTabViewModel(folderFullPath);
-            Tabs.Add(newTab);
-            SelectedTab = newTab;
-        }
+        public ITabService TabService { get; }
 
         [Conditional("DEBUG")]
         private void SetDebugData()
         {
+            var user = Environment.UserName;
+            var parentTestPath = $@"C:\Users\{user}\Desktop\myFiles\Tests\RiderProjects\ScenarioFileManager\parent";
+            var childTestPath = $@"C:\Users\{user}\Desktop\myFiles\Tests\RiderProjects\ScenarioFileManager\parent\images";
+            var testPath2 = $@"C:\Users\{user}\Desktop\myFiles\Tests\RiderProjects\ScenarioFileManager\sounds";
+
+            TabService.AddTab(new FolderTabViewModel(parentTestPath, AudioPlayerViewModel, TabService));
+            TabService.AddTab(new FolderTabViewModel(testPath2, AudioPlayerViewModel, TabService));
+            TabService.AddTab(new FolderTabViewModel(childTestPath, AudioPlayerViewModel, TabService));
+
+            TabService.SelectedTab = TabService.Tabs.FirstOrDefault();
         }
     }
 }
