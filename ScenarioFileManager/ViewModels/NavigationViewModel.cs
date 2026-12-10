@@ -22,6 +22,12 @@ namespace ScenarioFileManager.ViewModels
 
         public bool CanClose { get; } = false;
 
+        public bool IsPinned { get; set; } = true;
+
+        public string? LocationPath { get; set; }
+
+        public bool IsGroupStart { get; set; }
+
         public ObservableCollection<FolderTabViewModel> FolderTabViewModels { get; set; } = new ();
 
         public string FolderPath { get => folderPath; set => SetProperty(ref folderPath, value); }

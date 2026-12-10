@@ -41,6 +41,7 @@ namespace ScenarioFileManager.ViewModels
             var dirInfo = new DirectoryInfo(directoryPath);
             FullPath = dirInfo.FullName;
             Header = dirInfo.Name;
+            LocationPath = dirInfo.FullName;
             Files = new ObservableCollection<FileListViewModel>(
                 dirInfo.GetFiles().Select(f => new FileListViewModel(f.FullName)));
         }
@@ -50,6 +51,12 @@ namespace ScenarioFileManager.ViewModels
         public string Header { get => header; set => SetProperty(ref header, value); }
 
         public bool CanClose { get; } = true;
+
+        public bool IsPinned { get; set; }
+
+        public string? LocationPath { get; set; }
+
+        public bool IsGroupStart { get; set; }
 
         public ObservableCollection<FileListViewModel> Files { get; set; }
 

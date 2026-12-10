@@ -38,6 +38,16 @@ namespace ScenarioFileManager.ViewModels
         [Conditional("DEBUG")]
         private void SetDebugData()
         {
+            var user = Environment.UserName;
+            var parentTestPath = $@"C:\Users\{user}\Desktop\myFiles\Tests\RiderProjects\ScenarioFileManager\parent";
+            var childTestPath = $@"C:\Users\{user}\Desktop\myFiles\Tests\RiderProjects\ScenarioFileManager\parent\images";
+            var testPath2 = $@"C:\Users\{user}\Desktop\myFiles\Tests\RiderProjects\ScenarioFileManager\sounds";
+
+            TabService.AddTab(new FolderTabViewModel(parentTestPath, AudioPlayerViewModel, TabService));
+            TabService.AddTab(new FolderTabViewModel(testPath2, AudioPlayerViewModel, TabService));
+            TabService.AddTab(new FolderTabViewModel(childTestPath, AudioPlayerViewModel, TabService));
+
+            TabService.SelectedTab = TabService.Tabs.FirstOrDefault();
         }
     }
 }
